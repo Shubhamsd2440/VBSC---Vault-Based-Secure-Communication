@@ -1,0 +1,7 @@
+2026-02-12 15:16:48.960 [main] INFO  c.z.server.service.AuditService - [AUDIT] VAULT_REG_SUCCESS: Server registered with Vault (BindingID: reg-1770889608960)
+2026-02-12 15:17:21.520 [https-jsse-nio-9443-exec-6] INFO  c.z.server.service.AuditService - [AUDIT] CONNECTION: Client 'UNKNOWN' connected from /127.0.0.1:64946 (Session: 4916446b-ce82-cf4e-9c0a-ed6b60e3a0b8)
+2026-02-12 15:17:21.721 [https-jsse-nio-9443-exec-6] INFO  c.z.server.service.AuditService - [AUDIT] AUTH_SUCCESS: Client 'ID-F0D86BED' authenticated (Session: 4916446b-ce82-cf4e-9c0a-ed6b60e3a0b8)
+2026-02-12 15:17:47.403 [https-jsse-nio-9443-exec-3] INFO  c.z.server.service.AuditService - [AUDIT] CONNECTION: Client 'UNKNOWN' connected from /127.0.0.1:60100 (Session: d9d33dcb-ec9c-e17d-47da-64024a8d62cc)
+2026-02-12 15:17:47.440 [https-jsse-nio-9443-exec-4] INFO  c.z.server.service.AuditService - [AUDIT] AUTH_SUCCESS: Client 'ID-80CA5E32' authenticated (Session: d9d33dcb-ec9c-e17d-47da-64024a8d62cc)
+2026-02-12 15:18:07.030 [https-jsse-nio-9443-exec-5] INFO  c.z.server.service.AuditService - [AUDIT] MESSAGE_ROUTED: From 'bob' to 'ID-F0D86BED' (Size: 4 bytes)
+2026-02-12 15:18:48.834 [https-jsse-nio-9443-exec-6] INFO  c.z.server.service.AuditService - [AUDIT] MESSAGE_ROUTED: From 'alice' to 'ID-80CA5E32' (Size: 12 bytes)

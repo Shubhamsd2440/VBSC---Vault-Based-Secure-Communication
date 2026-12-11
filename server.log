@@ -1,0 +1,1133 @@
+2026-02-15 11:41:05 [main] INFO  c.zerotrust.server.ServerApplication - Starting ServerApplication using Java 22.0.2 with PID 7664 (E:\coding\protocol\VBSC\server-side\target\classes started by anish in E:\coding\protocol\VBSC\server-side)
+2026-02-15 11:41:05 [main] DEBUG c.zerotrust.server.ServerApplication - Running with Spring Boot v3.2.1, Spring v6.1.2
+2026-02-15 11:41:05 [main] INFO  c.zerotrust.server.ServerApplication - No active profile set, falling back to 1 default profile: "default"
+2026-02-15 11:41:06 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-15 11:41:06 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 75 ms. Found 3 JPA repository interfaces.
+2026-02-15 11:41:08 [main] INFO  c.zerotrust.server.config.TlsConfig - Configuring TLS endpoints...
+2026-02-15 11:41:08 [main] INFO  c.zerotrust.server.config.TlsConfig - Skipping port 8443 - handled by primary container (server.port)
+2026-02-15 11:41:08 [main] INFO  c.zerotrust.server.config.TlsConfig - Extracted classpath keystore classpath:keystore/server-tls13.jks to C:\Users\anish\AppData\Local\Temp\keystore-3305470763333191558.jks
+2026-02-15 11:41:08 [main] INFO  c.zerotrust.server.config.TlsConfig - Configured TLS connector: port=9443, version=TLSv1.3, ciphers=1
+2026-02-15 11:41:08 [main] INFO  c.zerotrust.server.config.TlsConfig - Added TLS TLSv1.3 connector on port 9443
+2026-02-15 11:41:08 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with ports 8443 (https), 9443 (https)
+2026-02-15 11:41:08 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-02-15 11:41:08 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.17]
+2026-02-15 11:41:08 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-02-15 11:41:08 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2751 ms
+2026-02-15 11:41:08 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-02-15 11:41:12 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn1: url=jdbc:h2:file:./data/messaging user=SA
+2026-02-15 11:41:12 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-02-15 11:41:12 [main] INFO  o.s.b.a.h.H2ConsoleAutoConfiguration - H2 console available at '/h2-console'. Database available at 'jdbc:h2:file:./data/messaging'
+2026-02-15 11:41:12 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-02-15 11:41:12 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.1.Final
+2026-02-15 11:41:12 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-02-15 11:41:13 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-15 11:41:13 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-02-15 11:41:14 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-15 11:41:15 [main] DEBUG org.hibernate.SQL - 
+    alter table if exists clients 
+       drop constraint if exists idx_client_id
+2026-02-15 11:41:15 [main] DEBUG org.hibernate.SQL - 
+    alter table if exists clients 
+       add constraint idx_client_id unique (client_id)
+2026-02-15 11:41:15 [main] DEBUG org.hibernate.SQL - 
+    alter table if exists clients 
+       drop constraint if exists idx_username
+2026-02-15 11:41:15 [main] DEBUG org.hibernate.SQL - 
+    alter table if exists clients 
+       add constraint idx_username unique (username)
+2026-02-15 11:41:15 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-15 11:41:15 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-15 11:41:16 [main] INFO  c.z.s.service.ServerSecurityService - Initializing Server Security Identity (Ed25519 & X25519)
+2026-02-15 11:41:16 [main] INFO  c.z.s.service.ServerSecurityService - Server Signing Key (Ed25519): o09ibKHU/NcJxKXm7MMz62chjfU17miiHf7n7iDtYIY=
+2026-02-15 11:41:16 [main] INFO  c.z.s.service.ServerSecurityService - Server Encryption Key (X25519): kEQMUf/slnfpER3C7NxjKgVeNP0T/8SacT1JwijgaCY=
+2026-02-15 11:41:16 [main] INFO  c.z.s.service.MockVaultAuthority - Initializing Mock Vault Authority with Ed25519 keypair
+2026-02-15 11:41:16 [main] INFO  c.z.s.service.MockVaultAuthority - Mock Vault Identity (Public Key): 0ZTJ1IIeEbtzHiN1sNsKPIDK8xr3DN6sAMJ7HK2q5mE=
+2026-02-15 11:41:16 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-02-15 11:41:17 [main] INFO  o.a.t.u.net.NioEndpoint.certificate - Connector [https-jsse-nio-8443], TLS virtual host [_default_], certificate type [UNDEFINED] configured from keystore [C:\Users\anish\.keystore] using alias [server-tls12] with trust store [null]
+2026-02-15 11:41:17 [main] INFO  o.a.t.u.net.NioEndpoint.certificate - Connector [https-jsse-nio-9443], TLS virtual host [_default_], certificate type [UNDEFINED] configured from keystore [C:\Users\anish\AppData\Local\Temp\keystore-3305470763333191558.jks] using alias [server-tls13] with trust store [null]
+2026-02-15 11:41:17 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on ports 8443 (https), 9443 (https) with context path ''
+2026-02-15 11:41:17 [main] INFO  c.zerotrust.server.ServerApplication - Started ServerApplication in 13.01 seconds (process running for 13.846)
+2026-02-15 11:41:17 [main] INFO  c.zerotrust.server.ServerApplication - ================================================================================
+2026-02-15 11:41:17 [main] INFO  c.zerotrust.server.ServerApplication -   ZERO-TRUST COMMUNICATION SERVER - READY
+2026-02-15 11:41:17 [main] INFO  c.zerotrust.server.ServerApplication - ================================================================================
+2026-02-15 11:41:17 [main] INFO  c.zerotrust.server.ServerApplication - 
+2026-02-15 11:41:17 [main] INFO  c.zerotrust.server.ServerApplication -   TLS Endpoints (Fixed):
+2026-02-15 11:41:17 [main] INFO  c.zerotrust.server.ServerApplication -     - Port 8443: TLSv1.2 (Ciphers: 4)
+2026-02-15 11:41:17 [main] INFO  c.zerotrust.server.ServerApplication -     - Port 9443: TLSv1.3 (Ciphers: 1)
+2026-02-15 11:41:17 [main] INFO  c.zerotrust.server.ServerApplication - 
+2026-02-15 11:41:17 [main] INFO  c.zerotrust.server.ServerApplication -   WebSocket Endpoints:
+2026-02-15 11:41:17 [main] INFO  c.zerotrust.server.ServerApplication -     - wss://localhost:8443/ws
+2026-02-15 11:41:17 [main] INFO  c.zerotrust.server.ServerApplication -     - wss://localhost:9443/ws
+2026-02-15 11:41:17 [main] INFO  c.zerotrust.server.ServerApplication - 
+2026-02-15 11:41:17 [main] INFO  c.zerotrust.server.ServerApplication -   Health Check:
+2026-02-15 11:41:17 [main] INFO  c.zerotrust.server.ServerApplication -     - https://localhost:8443/api/health
+2026-02-15 11:41:17 [main] INFO  c.zerotrust.server.ServerApplication - 
+2026-02-15 11:41:17 [main] INFO  c.zerotrust.server.ServerApplication -   Security Model:
+2026-02-15 11:41:17 [main] INFO  c.zerotrust.server.ServerApplication -     - Vault manages trust
+2026-02-15 11:41:17 [main] INFO  c.zerotrust.server.ServerApplication -     - Clients enforce policies
+2026-02-15 11:41:17 [main] INFO  c.zerotrust.server.ServerApplication -     - Server relays encrypted data
+2026-02-15 11:41:17 [main] INFO  c.zerotrust.server.ServerApplication - 
+2026-02-15 11:41:17 [main] INFO  c.zerotrust.server.ServerApplication - ================================================================================
+2026-02-15 11:41:17 [main] INFO  c.z.s.s.VaultRegistrationService - ============================================================
+2026-02-15 11:41:17 [main] INFO  c.z.s.s.VaultRegistrationService - Starting Vault Protocol-Correct Registration
+2026-02-15 11:41:17 [main] INFO  c.z.s.s.VaultRegistrationService - ============================================================
+2026-02-15 11:41:17 [main] INFO  c.z.s.s.VaultRegistrationService - Sending Initiate request to: http://localhost:8081/server/register/initiate
+2026-02-15 11:41:17 [main] INFO  c.z.s.s.VaultRegistrationService - Phase 1 Complete: Nonce received from Vault
+2026-02-15 11:41:17 [main] INFO  c.z.s.s.VaultRegistrationService - Sending Complete request to: http://localhost:8081/server/register/complete
+2026-02-15 11:41:18 [main] INFO  c.z.s.s.VaultRegistrationService - Vault Registration Successful!
+2026-02-15 11:41:18 [main] INFO  c.z.s.s.VaultRegistrationService - ============================================================
+2026-02-15 11:41:18 [main] INFO  c.z.server.service.AuditService - [AUDIT] VAULT_REG_SUCCESS: Server registered with Vault (BindingID: reg-1771135878446)
+2026-02-15 11:43:14 [https-jsse-nio-8443-exec-7] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-02-15 11:43:14 [https-jsse-nio-8443-exec-7] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-02-15 11:43:14 [https-jsse-nio-8443-exec-7] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2026-02-15 11:43:14 [https-jsse-nio-8443-exec-7] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:43:14 [https-jsse-nio-9443-exec-6] INFO  c.z.s.websocket.SignalingHandler - WebSocket connection established: sessionId=774a97c7-23b4-b7d3-d762-f971d17bb89e, remoteAddress=/127.0.0.1:56042
+2026-02-15 11:43:14 [https-jsse-nio-9443-exec-6] INFO  c.z.server.service.AuditService - [AUDIT] CONNECTION: Client 'UNKNOWN' connected from /127.0.0.1:56042 (Session: 774a97c7-23b4-b7d3-d762-f971d17bb89e)
+2026-02-15 11:43:14 [https-jsse-nio-9443-exec-6] DEBUG c.z.s.websocket.SignalingHandler - Received message: sessionId=774a97c7-23b4-b7d3-d762-f971d17bb89e, size=478 bytes
+2026-02-15 11:43:14 [https-jsse-nio-9443-exec-6] INFO  c.z.s.websocket.SignalingHandler - Authentication request: clientId=ID-F0D86BED, username=alice, sessionId=774a97c7-23b4-b7d3-d762-f971d17bb89e
+2026-02-15 11:43:14 [https-jsse-nio-9443-exec-6] INFO  c.z.s.service.VaultAuthorityService - Attestation verification for ID-F0D86BED result: true
+2026-02-15 11:43:14 [https-jsse-nio-9443-exec-6] INFO  c.z.server.service.SessionRegistry - Session registered: clientId=ID-F0D86BED, sessionId=774a97c7-23b4-b7d3-d762-f971d17bb89e, tls=TLS (extracted from session), cipher=Cipher (extracted from session)
+2026-02-15 11:43:14 [https-jsse-nio-9443-exec-6] INFO  c.z.server.service.SessionRegistry - Username registered: username=alice, clientId=ID-F0D86BED
+2026-02-15 11:43:14 [https-jsse-nio-8443-exec-7] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:43:14 [https-jsse-nio-9443-exec-6] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0 
+    where
+        ce1_0.client_id=?
+2026-02-15 11:43:14 [https-jsse-nio-9443-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0 
+    where
+        ce1_0.id=?
+2026-02-15 11:43:14 [https-jsse-nio-8443-exec-5] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:43:14 [https-jsse-nio-8443-exec-5] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:43:14 [https-jsse-nio-9443-exec-6] DEBUG org.hibernate.SQL - 
+    /* update
+        for com.zerotrust.server.model.ClientEntity */update clients 
+    set
+        client_id=?,
+        connected=?,
+        last_seen=?,
+        signing_public_key=?,
+        username=? 
+    where
+        id=?
+2026-02-15 11:43:14 [https-jsse-nio-9443-exec-6] INFO  c.z.server.service.AuditService - [AUDIT] AUTH_SUCCESS: Client 'ID-F0D86BED' authenticated (Session: 774a97c7-23b4-b7d3-d762-f971d17bb89e)
+2026-02-15 11:43:14 [https-jsse-nio-9443-exec-6] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        count(me1_0.id) 
+    from
+        messages me1_0 
+    where
+        me1_0.receiver=? 
+        and not(me1_0.delivered)
+2026-02-15 11:43:14 [https-jsse-nio-9443-exec-6] INFO  c.z.s.websocket.SignalingHandler - Client authenticated and registered: clientId=ID-F0D86BED
+2026-02-15 11:43:24 [https-jsse-nio-8443-exec-2] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:43:24 [https-jsse-nio-8443-exec-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:43:34 [https-jsse-nio-8443-exec-9] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:43:34 [https-jsse-nio-8443-exec-9] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:43:44 [https-jsse-nio-8443-exec-6] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:43:44 [https-jsse-nio-8443-exec-6] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:43:45 [https-jsse-nio-9443-exec-3] INFO  c.z.s.websocket.SignalingHandler - WebSocket connection established: sessionId=e4dfc912-16e5-a827-8b67-91cf1fa3922a, remoteAddress=/127.0.0.1:54864
+2026-02-15 11:43:45 [https-jsse-nio-9443-exec-3] INFO  c.z.server.service.AuditService - [AUDIT] CONNECTION: Client 'UNKNOWN' connected from /127.0.0.1:54864 (Session: e4dfc912-16e5-a827-8b67-91cf1fa3922a)
+2026-02-15 11:43:45 [https-jsse-nio-9443-exec-4] DEBUG c.z.s.websocket.SignalingHandler - Received message: sessionId=e4dfc912-16e5-a827-8b67-91cf1fa3922a, size=476 bytes
+2026-02-15 11:43:45 [https-jsse-nio-9443-exec-4] INFO  c.z.s.websocket.SignalingHandler - Authentication request: clientId=ID-80CA5E32, username=bob, sessionId=e4dfc912-16e5-a827-8b67-91cf1fa3922a
+2026-02-15 11:43:45 [https-jsse-nio-9443-exec-4] INFO  c.z.s.service.VaultAuthorityService - Attestation verification for ID-80CA5E32 result: true
+2026-02-15 11:43:45 [https-jsse-nio-9443-exec-4] INFO  c.z.server.service.SessionRegistry - Session registered: clientId=ID-80CA5E32, sessionId=e4dfc912-16e5-a827-8b67-91cf1fa3922a, tls=TLS (extracted from session), cipher=Cipher (extracted from session)
+2026-02-15 11:43:45 [https-jsse-nio-9443-exec-4] INFO  c.z.server.service.SessionRegistry - Username registered: username=bob, clientId=ID-80CA5E32
+2026-02-15 11:43:45 [https-jsse-nio-9443-exec-4] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0 
+    where
+        ce1_0.client_id=?
+2026-02-15 11:43:45 [https-jsse-nio-9443-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0 
+    where
+        ce1_0.id=?
+2026-02-15 11:43:45 [https-jsse-nio-8443-exec-4] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:43:45 [https-jsse-nio-9443-exec-4] DEBUG org.hibernate.SQL - 
+    /* update
+        for com.zerotrust.server.model.ClientEntity */update clients 
+    set
+        client_id=?,
+        connected=?,
+        last_seen=?,
+        signing_public_key=?,
+        username=? 
+    where
+        id=?
+2026-02-15 11:43:45 [https-jsse-nio-8443-exec-4] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:43:45 [https-jsse-nio-9443-exec-4] INFO  c.z.server.service.AuditService - [AUDIT] AUTH_SUCCESS: Client 'ID-80CA5E32' authenticated (Session: e4dfc912-16e5-a827-8b67-91cf1fa3922a)
+2026-02-15 11:43:45 [https-jsse-nio-9443-exec-4] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        count(me1_0.id) 
+    from
+        messages me1_0 
+    where
+        me1_0.receiver=? 
+        and not(me1_0.delivered)
+2026-02-15 11:43:45 [https-jsse-nio-9443-exec-4] INFO  c.z.s.websocket.SignalingHandler - Client authenticated and registered: clientId=ID-80CA5E32
+2026-02-15 11:43:45 [https-jsse-nio-8443-exec-2] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:43:45 [https-jsse-nio-8443-exec-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:43:54 [https-jsse-nio-8443-exec-9] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:43:54 [https-jsse-nio-8443-exec-9] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:43:55 [https-jsse-nio-8443-exec-6] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:43:55 [https-jsse-nio-8443-exec-6] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:44:04 [https-jsse-nio-8443-exec-3] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:44:04 [https-jsse-nio-8443-exec-3] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:44:05 [https-jsse-nio-8443-exec-10] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:44:05 [https-jsse-nio-8443-exec-10] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:44:14 [https-jsse-nio-8443-exec-7] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:44:14 [https-jsse-nio-8443-exec-7] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:44:15 [https-jsse-nio-8443-exec-4] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:44:15 [https-jsse-nio-8443-exec-4] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:44:24 [https-jsse-nio-8443-exec-4] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:44:24 [https-jsse-nio-8443-exec-4] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:44:25 [https-jsse-nio-8443-exec-1] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:44:25 [https-jsse-nio-8443-exec-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:44:35 [https-jsse-nio-8443-exec-9] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:44:35 [https-jsse-nio-8443-exec-9] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:44:45 [https-jsse-nio-8443-exec-7] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:44:45 [https-jsse-nio-8443-exec-7] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:44:55 [https-jsse-nio-8443-exec-7] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:44:55 [https-jsse-nio-8443-exec-7] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:44:58 [https-jsse-nio-9443-exec-5] DEBUG c.z.s.websocket.SignalingHandler - Received message: sessionId=e4dfc912-16e5-a827-8b67-91cf1fa3922a, size=68 bytes
+2026-02-15 11:44:58 [https-jsse-nio-9443-exec-5] INFO  c.z.s.websocket.SignalingHandler - Routing message: from=ID-80CA5E32, to=alice
+2026-02-15 11:44:58 [https-jsse-nio-9443-exec-5] DEBUG c.z.s.service.MessageRoutingService - Routing message: from=ID-80CA5E32, to=alice
+2026-02-15 11:44:58 [https-jsse-nio-9443-exec-5] DEBUG c.z.s.service.MessageRoutingService - Resolved username alice to clientId ID-F0D86BED
+2026-02-15 11:44:58 [https-jsse-nio-9443-exec-5] DEBUG c.z.s.service.MessageRoutingService - Translating sender ID ID-80CA5E32 to username bob for recipient
+2026-02-15 11:44:58 [https-jsse-nio-9443-exec-5] INFO  c.z.s.service.MessageRoutingService - Message forwarded: from=bob, to=alice (resolved: ID-F0D86BED), size=77 bytes
+2026-02-15 11:44:58 [https-jsse-nio-9443-exec-5] INFO  c.z.server.service.AuditService - [AUDIT] MESSAGE_ROUTED: From 'bob' to 'ID-F0D86BED' (Size: 3 bytes)
+2026-02-15 11:45:00 [https-jsse-nio-8443-exec-5] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:45:00 [https-jsse-nio-8443-exec-5] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:45:04 [https-jsse-nio-8443-exec-4] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:45:04 [https-jsse-nio-8443-exec-4] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:45:05 [https-jsse-nio-8443-exec-2] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:45:05 [https-jsse-nio-8443-exec-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:45:14 [https-jsse-nio-8443-exec-1] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:45:14 [https-jsse-nio-8443-exec-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:45:15 [https-jsse-nio-8443-exec-8] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:45:15 [https-jsse-nio-8443-exec-8] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:45:24 [https-jsse-nio-8443-exec-7] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:45:24 [https-jsse-nio-8443-exec-7] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:45:25 [https-jsse-nio-8443-exec-5] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:45:25 [https-jsse-nio-8443-exec-5] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:45:34 [https-jsse-nio-8443-exec-3] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:45:34 [https-jsse-nio-8443-exec-3] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:45:35 [https-jsse-nio-8443-exec-1] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:45:35 [https-jsse-nio-8443-exec-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:45:44 [https-jsse-nio-8443-exec-8] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:45:44 [https-jsse-nio-8443-exec-8] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:45:45 [https-jsse-nio-8443-exec-5] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:45:45 [https-jsse-nio-8443-exec-5] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:45:54 [https-jsse-nio-8443-exec-4] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:45:54 [https-jsse-nio-8443-exec-4] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:45:55 [https-jsse-nio-8443-exec-2] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:45:55 [https-jsse-nio-8443-exec-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:46:04 [https-jsse-nio-8443-exec-1] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:46:04 [https-jsse-nio-8443-exec-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:46:07 [https-jsse-nio-8443-exec-10] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:46:07 [https-jsse-nio-8443-exec-10] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:46:14 [https-jsse-nio-8443-exec-8] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:46:14 [https-jsse-nio-8443-exec-8] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:47:07 [https-jsse-nio-8443-exec-3] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:47:07 [https-jsse-nio-8443-exec-9] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:47:07 [https-jsse-nio-8443-exec-9] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:47:07 [https-jsse-nio-8443-exec-3] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:48:07 [https-jsse-nio-8443-exec-8] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:48:07 [https-jsse-nio-8443-exec-7] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:48:07 [https-jsse-nio-8443-exec-8] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:48:07 [https-jsse-nio-8443-exec-7] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:49:07 [https-jsse-nio-8443-exec-1] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:49:07 [https-jsse-nio-8443-exec-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:49:07 [https-jsse-nio-8443-exec-4] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:49:07 [https-jsse-nio-8443-exec-4] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:50:07 [https-jsse-nio-8443-exec-1] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:50:07 [https-jsse-nio-8443-exec-2] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:50:07 [https-jsse-nio-8443-exec-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:50:07 [https-jsse-nio-8443-exec-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:51:07 [https-jsse-nio-8443-exec-9] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:51:07 [https-jsse-nio-8443-exec-3] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:51:07 [https-jsse-nio-8443-exec-9] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:51:07 [https-jsse-nio-8443-exec-3] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:52:07 [https-jsse-nio-8443-exec-10] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:52:07 [https-jsse-nio-8443-exec-7] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:52:07 [https-jsse-nio-8443-exec-7] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:52:07 [https-jsse-nio-8443-exec-10] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:53:07 [https-jsse-nio-8443-exec-2] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:53:07 [https-jsse-nio-8443-exec-5] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:53:07 [https-jsse-nio-8443-exec-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:53:07 [https-jsse-nio-8443-exec-5] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:54:07 [https-jsse-nio-8443-exec-3] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:54:07 [https-jsse-nio-8443-exec-9] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:54:07 [https-jsse-nio-8443-exec-3] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:54:07 [https-jsse-nio-8443-exec-9] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:55:07 [https-jsse-nio-8443-exec-5] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:55:07 [https-jsse-nio-8443-exec-8] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:55:07 [https-jsse-nio-8443-exec-5] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:55:07 [https-jsse-nio-8443-exec-8] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:56:07 [https-jsse-nio-8443-exec-8] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:56:07 [https-jsse-nio-8443-exec-8] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:56:07 [https-jsse-nio-8443-exec-10] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:56:07 [https-jsse-nio-8443-exec-10] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:57:07 [https-jsse-nio-8443-exec-2] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:57:07 [https-jsse-nio-8443-exec-4] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:57:07 [https-jsse-nio-8443-exec-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:57:07 [https-jsse-nio-8443-exec-4] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:58:07 [https-jsse-nio-8443-exec-8] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:58:07 [https-jsse-nio-8443-exec-10] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:58:07 [https-jsse-nio-8443-exec-8] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:58:07 [https-jsse-nio-8443-exec-10] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:59:07 [https-jsse-nio-8443-exec-6] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:59:07 [https-jsse-nio-8443-exec-6] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 11:59:07 [https-jsse-nio-8443-exec-3] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 11:59:07 [https-jsse-nio-8443-exec-3] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 12:00:07 [https-jsse-nio-8443-exec-1] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 12:00:07 [https-jsse-nio-8443-exec-4] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 12:00:07 [https-jsse-nio-8443-exec-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 12:00:07 [https-jsse-nio-8443-exec-4] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 12:01:07 [https-jsse-nio-8443-exec-1] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 12:01:07 [https-jsse-nio-8443-exec-7] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 12:01:07 [https-jsse-nio-8443-exec-7] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 12:01:07 [https-jsse-nio-8443-exec-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 12:02:07 [https-jsse-nio-8443-exec-3] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 12:02:07 [https-jsse-nio-8443-exec-1] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 12:02:07 [https-jsse-nio-8443-exec-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 12:02:07 [https-jsse-nio-8443-exec-3] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 12:03:07 [https-jsse-nio-8443-exec-3] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 12:03:07 [https-jsse-nio-8443-exec-3] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 12:03:07 [https-jsse-nio-8443-exec-8] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 12:03:07 [https-jsse-nio-8443-exec-8] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 12:04:07 [https-jsse-nio-8443-exec-9] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 12:04:07 [https-jsse-nio-8443-exec-2] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 12:04:07 [https-jsse-nio-8443-exec-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 12:04:07 [https-jsse-nio-8443-exec-9] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 12:05:07 [https-jsse-nio-8443-exec-3] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 12:05:07 [https-jsse-nio-8443-exec-3] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 12:05:07 [https-jsse-nio-8443-exec-7] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 12:05:07 [https-jsse-nio-8443-exec-7] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 12:06:07 [https-jsse-nio-8443-exec-3] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 12:06:07 [https-jsse-nio-8443-exec-8] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 12:06:07 [https-jsse-nio-8443-exec-3] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 12:06:07 [https-jsse-nio-8443-exec-8] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 12:07:07 [https-jsse-nio-8443-exec-9] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 12:07:07 [https-jsse-nio-8443-exec-1] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 12:07:07 [https-jsse-nio-8443-exec-9] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 12:07:07 [https-jsse-nio-8443-exec-1] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 12:08:07 [https-jsse-nio-8443-exec-9] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 12:08:07 [https-jsse-nio-8443-exec-9] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
+2026-02-15 12:08:07 [https-jsse-nio-8443-exec-10] INFO  c.z.server.controller.ChatController - Fetching active users for discovery
+2026-02-15 12:08:07 [https-jsse-nio-8443-exec-10] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        ce1_0.id,
+        ce1_0.client_id,
+        ce1_0.connected,
+        ce1_0.created_at,
+        ce1_0.last_seen,
+        ce1_0.signing_public_key,
+        ce1_0.username 
+    from
+        clients ce1_0
